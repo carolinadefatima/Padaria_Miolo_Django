@@ -24,23 +24,5 @@ Copie os arquivos atualizados para a pasta do projeto, preservando o arquivo loc
 
 Crie um usuário com `manage.py createsuperuser`, usando o Python do ambiente virtual, e acesse http://127.0.0.1:8000/admin/. Cadastre os produtos e consulte ou atualize os pedidos em **Loja**.
 
-## Publicar o código
 
-Crie um repositório vazio no GitHub. Dentro da pasta do projeto:
 
-```sh
-git init
-git add .
-git commit -m "Cria site da Padaria Miolo"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/padaria-miolo.git
-git push -u origin main
-```
-
-Troque o endereço pelo do seu repositório. Entregue esse link com o relatório. Se optar por repositório privado, conceda acesso aos docentes. O servidor do Django é usado localmente para demonstração. O projeto registra o pedido no SQLite, sem pagamento online ou integração com entregadores.
-
-## Créditos
-
-Foto de capa de [tommao wang no Unsplash](https://unsplash.com/photos/assortment-of-artisanal-sourdough-breads-in-a-bakery-display-8tIB5BBc6fc).
-
-Fontes [Libre Baskerville](https://fontsource.org/fonts/libre-baskerville/about) e [Open Sans](https://fontsource.org/fonts/open-sans/about), sob a SIL Open Font License. Os arquivos de licença acompanham as fontes locais.
