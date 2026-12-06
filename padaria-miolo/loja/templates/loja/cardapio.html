@@ -1,0 +1,34 @@
+{% extends "loja/base.html" %}
+{% load static %}
+{% block conteudo %}
+  <section class="vitrine" aria-labelledby="titulo-vitrine">
+    <div class="vitrine-texto">
+      <h1 id="titulo-vitrine">Pão quentinho,<br> <em>sem pegar fila.</em></h1>
+      <p>Escolha seus favoritos e faça o pedido online. Retire no balcão ou receba em casa.</p>
+      <a class="botao" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
+    </div>
+    <img src="{% static 'loja/padaria.jpg' %}" alt="Pães artesanais expostos no balcão da padaria">
+  </section>
+
+  <section id="cardapio" class="secao" aria-labelledby="titulo-cardapio">
+    <h2 id="titulo-cardapio">Cardápio</h2>
+    <div class="grade">
+      {% for produto in produtos %}
+        <article class="produto">
+          <p class="categoria">{{ produto.get_categoria_display }}</p>
+          <h3>{{ produto.nome }}</h3>
+          <p class="descricao">{{ produto.descricao }}</p>
+          <div class="produto-acao">
+            <strong>R$ {{ produto.preco|floatformat:2 }}</strong>
+            <form method="post" action="{% url 'adicionar' produto.pk %}">
+              {% csrf_token %}
+              <button class="botao contorno" aria-label="Adicionar {{ produto.nome }}">Adicionar <span aria-hidden="true">+</span></button>
+            </form>
+          </div>
+        </article>
+      {% empty %}
+        <p>Nenhum produto disponível no momento.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

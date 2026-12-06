@@ -1,0 +1,55 @@
+{% extends "loja/base.html" %}
+{% block titulo %}Carrinho · Padaria Miolo{% endblock %}
+{% block conteudo %}
+  <section class="secao interna">
+    <a class="voltar" href="{% url 'cardapio' %}#cardapio">← Voltar ao cardápio</a>
+    <h1>Seu carrinho</h1>
+    {% if itens %}
+      <div class="checkout">
+        <section class="painel" aria-labelledby="resumo">
+          <h2 id="resumo">Resumo do pedido</h2>
+          <ul class="itens">
+            {% for item in itens %}
+              <li>
+                <div><strong>{{ item.produto.nome }}</strong><small>R$ {{ item.produto.preco|floatformat:2 }} por unidade</small></div>
+                <div class="quantidade">
+                  <form method="post" action="{% url 'remover' item.produto.pk %}">
+                    {% csrf_token %}
+                    <button aria-label="Diminuir quantidade de {{ item.produto.nome }}">−</button>
+                  </form>
+                  <span aria-label="Quantidade">{{ item.quantidade }}</span>
+                  <form method="post" action="{% url 'adicionar' item.produto.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="origem" value="carrinho">
+                    <button aria-label="Aumentar quantidade de {{ item.produto.nome }}">+</button>
+                  </form>
+                </div>
+                <strong class="subtotal">R$ {{ item.subtotal|floatformat:2 }}</strong>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="total"><span>Total dos produtos</span><strong>R$ {{ total|floatformat:2 }}</strong></div>
+        </section>
+        <section class="painel" aria-labelledby="dados">
+          <h2 id="dados">Dados do pedido</h2>
+          <form method="post" class="form-pedido">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for campo in form %}
+              <div>{{ campo.label_tag }}{{ campo }}{{ campo.errors }}
+                {% if campo.name == 'endereco' %}<small>Obrigatório somente para entrega.</small>{% endif %}
+              </div>
+            {% endfor %}
+            <button class="botao">Confirmar pedido</button>
+          </form>
+        </section>
+      </div>
+    {% else %}
+      <div class="painel estado">
+        <h2>O carrinho está vazio</h2>
+        <p>Escolha um produto no cardápio para começar seu pedido.</p>
+        <a class="botao" href="{% url 'cardapio' %}#cardapio">Ver cardápio</a>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

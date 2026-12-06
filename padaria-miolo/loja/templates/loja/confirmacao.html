@@ -1,0 +1,17 @@
+{% extends "loja/base.html" %}
+{% block titulo %}Pedido recebido · Padaria Miolo{% endblock %}
+{% block conteudo %}
+  <section class="secao interna">
+    <div class="painel estado">
+      <span class="sucesso" aria-hidden="true">✓</span>
+      <h1>Pedido recebido!</h1>
+      <p>Obrigada, {{ pedido.nome }}. Seu pedido foi registrado.</p>
+      <dl class="resumo-confirmacao">
+        <div><dt>Pedido</dt><dd>#{{ pedido.pk }}</dd></div>
+        <div><dt>Recebimento</dt><dd>{{ pedido.get_modalidade_display }}</dd></div>
+        <div><dt>Total dos produtos</dt><dd>R$ {{ pedido.total|floatformat:2 }}</dd></div>
+      </dl>
+      <a class="botao" href="{% url 'cardapio' %}#cardapio">Voltar ao cardápio</a>
+    </div>
+  </section>
+{% endblock %}

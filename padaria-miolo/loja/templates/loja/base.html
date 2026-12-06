@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Padaria Miolo{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'loja/estilo.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="marca" href="{% url 'cardapio' %}">miolo<span>.</span><small>PADARIA</small></a>
+      <nav aria-label="Menu principal">
+        <a href="{% url 'cardapio' %}#cardapio">Cardápio</a>
+        <a class="botao contorno" href="{% url 'carrinho' %}">Carrinho{% if contagem %} <span class="contador">{{ contagem }}</span>{% endif %}</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">{% block conteudo %}{% endblock %}</main>
+  <footer class="wrap rodape"><span>Padaria Miolo</span><span>Construção de Backend · IESB</span></footer>
+</body>
+</html>

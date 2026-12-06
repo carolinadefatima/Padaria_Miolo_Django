@@ -1,0 +1,8 @@
+[
+  {"model":"loja.produto","pk":1,"fields":{"nome":"Pão francês","descricao":"Crocante por fora e macio por dentro. Vendido por unidade.","categoria":"paes","preco":"1.20","disponivel":true}},
+  {"model":"loja.produto","pk":2,"fields":{"nome":"Carolinas","descricao":"Massa leve recheada com doce de leite e coberta com chocolate.","categoria":"doces","preco":"9.50","disponivel":true}},
+  {"model":"loja.produto","pk":3,"fields":{"nome":"Pão de queijo","descricao":"Feito com queijo e assado até dourar.","categoria":"paes","preco":"4.50","disponivel":true}},
+  {"model":"loja.produto","pk":4,"fields":{"nome":"Bolo de cenoura","descricao":"Uma fatia com cobertura de chocolate.","categoria":"doces","preco":"8.00","disponivel":true}},
+  {"model":"loja.produto","pk":5,"fields":{"nome":"Brownie de chocolate","descricao":"Casquinha fina e centro macio.","categoria":"doces","preco":"9.00","disponivel":true}},
+  {"model":"loja.produto","pk":6,"fields":{"nome":"Café coado","descricao":"Café passado na hora. Copo de 200 ml.","categoria":"bebidas","preco":"5.50","disponivel":true}}
+]
